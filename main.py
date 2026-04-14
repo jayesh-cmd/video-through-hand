@@ -18,7 +18,7 @@ import numpy as np
 import math
 import subprocess
 
-VIDEO_PATH = "" # Put the video path here
+VIDEO_PATH = "/Users/jayeshvishwakarma/Documents/Documents/Stuffs/Video through hand/Hand_Scan_Launching_Peluncuran_Aplikasi_Sistem_Informatika_Manajemen_Bangunan_Gedung_SIMBG_360P.mp4" # Put the video path here
 DETECTION_HOLD_SECONDS = 2.0  # How long palm must be held to trigger video
 CAMERA_INDEX = 1             # Change to 0 or 2 if needed
 WINDOW_NAME = "Hand Palm Scanner"
@@ -48,13 +48,11 @@ def is_open_palm(hand_landmarks):
 
     landmarks = hand_landmarks.landmark
 
-    # Check 4 fingers (index to pinky): tip should be above PIP (lower y = higher on screen)
     fingers_extended = 0
     for tip_id, pip_id in zip(tips, pips):
         if landmarks[tip_id].y < landmarks[pip_id].y:
             fingers_extended += 1
 
-    # Check thumb: tip should be farther from palm center than thumb IP
     thumb_tip = landmarks[mp_hands.HandLandmark.THUMB_TIP]
     thumb_ip = landmarks[mp_hands.HandLandmark.THUMB_IP]
     wrist = landmarks[mp_hands.HandLandmark.WRIST]
@@ -65,7 +63,6 @@ def is_open_palm(hand_landmarks):
     if thumb_tip_dist > thumb_ip_dist:
         fingers_extended += 1
 
-    # All 5 fingers must be extended for an open palm
     return fingers_extended >= 4
 
 
@@ -172,7 +169,6 @@ def get_screen_size():
         )
         for line in output.split("\n"):
             if "Resolution" in line:
-                # e.g. "Resolution: 2560 x 1600 Retina"
                 parts = line.split(":")
                 if len(parts) >= 2:
                     res = parts[1].strip().split(" ")
@@ -181,7 +177,7 @@ def get_screen_size():
                     return w, h
     except Exception:
         pass
-    return 1440, 900  # Fallback
+    return 1440, 900
 
 
 def set_fullscreen():
@@ -286,7 +282,6 @@ def run_palm_detection():
 
             frame = cv2.flip(frame, 1)
 
-            # Convert BGR → RGB for MediaPipe
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             results = hands.process(rgb_frame)
 

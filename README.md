@@ -18,7 +18,7 @@ pip install -r requirements.txt
 Set your video path in `main.py`:
 
 ```python
-VIDEO_PATH = "your_video.mp4"
+VIDEO_PATH = " Just add video path in the main.py "
 ```
 
 > Change `CAMERA_INDEX` (default `1`) to `0` or `2` if your webcam isn't detected.
